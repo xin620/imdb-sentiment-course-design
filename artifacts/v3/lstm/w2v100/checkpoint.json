@@ -1,0 +1,25 @@
+{
+  "candidate": "b",
+  "lr": 0.002,
+  "candidate_epoch": 2,
+  "selected_epoch": 2,
+  "selected_checkpoint": "b.pt",
+  "candidate_loss": 0.5467024274362474,
+  "val": {
+    "accuracy": 0.7248,
+    "macro_f1": 0.7245840739139485,
+    "balanced_accuracy": 0.7248,
+    "roc_auc": 0.79730816,
+    "log_loss": 0.5467024274362474,
+    "confusion_matrix": [
+      [
+        871,
+        379
+      ],
+      [
+        309,
+        941
+      ]
+    ]
+  }
+}

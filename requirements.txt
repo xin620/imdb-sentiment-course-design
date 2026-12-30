@@ -1,0 +1,30 @@
+# Tested on Windows with Python 3.13, CPU-only PyTorch.
+# Install from the project root:
+#   python -m pip install -r requirements.txt
+# For a smaller CPU-only download, install the CPU wheel first, then the rest:
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+numpy==2.2.6
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.5.3
+fastparquet==2026.11.0
+matplotlib==3.10.8
+Pillow==13.0.0
+
+# Notebook execution and the JupyterLab interface.
+ipython==9.19.1
+ipykernel==7.4.0
+jupyterlab==4.6.7
+nbclient==0.10.2
+nbformat==5.10.4
+nbconvert==7.17.2
+
+# Rebuild the Word report and the PowerPoint deck.
+python-docx==1.2.0
+python-pptx==1.0.2
+
+# Local checks (pytest); pywin32 is only needed for the optional Windows Office checks.
+pytest==9.0.3
+pywin32==312; sys_platform == "win32"

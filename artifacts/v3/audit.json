@@ -1,0 +1,68 @@
+{
+  "v3_artifacts_only": true,
+  "validations": 19,
+  "test_lengths": [
+    25000,
+    25000,
+    25000,
+    25000,
+    25000,
+    25000,
+    25000,
+    25000,
+    25000
+  ],
+  "pair_predictions_same_order": true,
+  "sgns_source": {
+    "kind": "SGNS input vectors W",
+    "epochs": 3,
+    "negative": 5,
+    "dimensions": 100,
+    "window": 5,
+    "sampled_batches_held": [
+      0
+    ],
+    "truncated_tokens": 280,
+    "fit_docs": 22500,
+    "steps": 2112,
+    "seed": 2026,
+    "negative_weights": "train-only frequencies after removing PAD/UNK, normalized^0.75",
+    "optimizer": "SparseAdam lr=0.003 decay to 0.0003",
+    "loss": "softplus(-center dot context)+sum softplus(center dot sampled negative)",
+    "context_count": 5,
+    "positive_pairs": 39260,
+    "elapsed_seconds": 9.53,
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 4.045478610829874,
+        "steps": 704,
+        "elapsed_seconds": 3.28
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 3.7684026170860636,
+        "steps": 1408,
+        "elapsed_seconds": 6.27
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 3.6359680250964383,
+        "steps": 2112,
+        "elapsed_seconds": 8.76
+      }
+    ],
+    "train_partition": "22500 train only; no validation/test text"
+  },
+  "lib_versions": {
+    "torch": "2.15.0+cpu",
+    "sklearn": "1.9.1",
+    "python": "3.13.2",
+    "device": "cpu"
+  },
+  "checks": [
+    "All probabilities finite and not all equal; validation and test AUC > 0.5; observed weak self-trained baseline retained",
+    "All confusion matrices match their prediction arrays; original test row order retained",
+    "Additional duplicate denominator is raw exact match and shown alongside full set; no test labels were used for tuning these checks"
+  ]
+}

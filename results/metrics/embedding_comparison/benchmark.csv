@@ -1,0 +1,5 @@
+﻿name,vocab_size,dim,macro_f1,accuracy,roc_auc,log_loss,epochs_trained,params,seconds
+word2vec_100,,,,,,,1,86977,59.82856209995225
+final_sgns32_d3,,,,,,,1,28225,25.726835099980235
+final_sgns32_d1,,,,,,,1,28225,21.145003499928862
+final_sgns32_d10,,,,,,,1,28225,20.612253200029954

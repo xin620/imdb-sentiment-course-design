@@ -1,0 +1,1 @@
+{"epoch": 1, "batches": 400, "training_examples": 12800, "train_loss": 0.6886426934599876, "train_seconds": 18.999352099839598, "validation": {"accuracy": 0.652, "macro_f1": 0.6362379785934129, "balanced_accuracy": 0.652, "roc_auc": 0.7608335359999999, "log_loss": 0.6691339015960693, "confusion_matrix": [[2688, 437], [1738, 1387]]}, "lr": 0.001}

@@ -1,0 +1,83 @@
+{
+  "runs": [
+    {
+      "ngram": [
+        1,
+        1
+      ],
+      "C": 1,
+      "seed": 2026,
+      "fit_rows": 22500,
+      "fitted_features": 44643,
+      "fit_seconds": 0.27820770000107586,
+      "accuracy": 0.9,
+      "macro_f1": 0.8999891828300148,
+      "balanced_accuracy": 0.8999999999999999,
+      "roc_auc": 0.9596384000000001,
+      "log_loss": 0.30886282020412303,
+      "confusion_matrix": [
+        [
+          1112,
+          138
+        ],
+        [
+          112,
+          1138
+        ]
+      ]
+    },
+    {
+      "ngram": [
+        1,
+        1
+      ],
+      "C": 1,
+      "seed": 2027,
+      "fit_rows": 22500,
+      "fitted_features": 44643,
+      "fit_seconds": 0.2934294999577105,
+      "accuracy": 0.9,
+      "macro_f1": 0.8999891828300148,
+      "balanced_accuracy": 0.8999999999999999,
+      "roc_auc": 0.9596384000000001,
+      "log_loss": 0.30886282020412303,
+      "confusion_matrix": [
+        [
+          1112,
+          138
+        ],
+        [
+          112,
+          1138
+        ]
+      ]
+    },
+    {
+      "ngram": [
+        1,
+        1
+      ],
+      "C": 1,
+      "seed": 2028,
+      "fit_rows": 22500,
+      "fitted_features": 44643,
+      "fit_seconds": 0.2831983999349177,
+      "accuracy": 0.9,
+      "macro_f1": 0.8999891828300148,
+      "balanced_accuracy": 0.8999999999999999,
+      "roc_auc": 0.9596384000000001,
+      "log_loss": 0.30886282020412303,
+      "confusion_matrix": [
+        [
+          1112,
+          138
+        ],
+        [
+          112,
+          1138
+        ]
+      ]
+    }
+  ],
+  "mean_val_accuracy": 0.9
+}

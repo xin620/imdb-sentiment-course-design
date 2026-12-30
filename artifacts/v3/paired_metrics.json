@@ -1,0 +1,25 @@
+{
+  "comparisons": {
+    "TextCNN | BiLSTM": {
+      "both_correct": 15858,
+      "cnn_correct_only": 4460,
+      "other_correct_only": 1569,
+      "both_wrong": 3113,
+      "note": "Fixed held-out test; observations are not used for selection."
+    },
+    "随机初始化 · CNN | 随机初始化 · BiLSTM": {
+      "both_correct": 15858,
+      "cnn_correct_only": 4460,
+      "other_correct_only": 1569,
+      "both_wrong": 3113,
+      "note": "Fixed held-out test; observations are not used for selection."
+    },
+    "本地 Word2Vec (100 维) · CNN | 本地 Word2Vec (100 维) · BiLSTM": {
+      "both_correct": 16718,
+      "cnn_correct_only": 3558,
+      "other_correct_only": 1437,
+      "both_wrong": 3287,
+      "note": "Fixed held-out test; observations are not used for selection."
+    }
+  }
+}

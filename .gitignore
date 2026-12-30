@@ -1,0 +1,35 @@
+# Python / local environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-course/
+.ipynb_checkpoints/
+*.egg-info/
+*.stale
+*.stale.stale
+
+# Local editor / agent state not part of the course project
+.github/
+
+# Official raw archive can be re-downloaded with `python -m src.fetch`
+data/raw/
+
+# Only the fixed frame and the historical diagnostic vectors are needed for frozen rechecks.
+data/processed/*
+!data/processed/imdb_split.parquet
+!data/processed/w2v_clean.npz
+
+# v3 is the authoritative frozen experiment. Keep only the v2 inputs referenced by v3 code.
+artifacts/*
+!artifacts/v3/
+!artifacts/v2/
+artifacts/v2/*
+!artifacts/v2/train_words.json
+!artifacts/v2/val_words.json
+!artifacts/v2/test_words.json
+!artifacts/v2/shared_vocabulary.json
+
+# Historical reports/models are retained locally but not required by the v3 entry points.
+reports/v2/
+results/models/

@@ -1,0 +1,17 @@
+{
+  "protocol_version": "1.0",
+  "seed": 2026,
+  "dataset": "IMDB Binary Sentiment",
+  "source_url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz",
+  "expected_archive_bytes": 84125825,
+  "split": {"validation_fraction": 0.10, "official_test_count": 25000},
+  "baseline_seeds": [2026, 2027, 2028],
+  "baseline_grid": {"C": [0.5, 1.0, 2.0, 4.0], "min_df": [2], "ngram_range": [[1, 1], [1, 2]]},
+  "tfidf": {"min_df": 2, "max_features": 45000, "sublinear_tf": true, "ngram_range": [1, 2]},
+  "embedding": {"dim": 100, "window": 5, "negative": 5, "min_count": 3, "epochs": 3, "batch_size": 512, "lr": 0.012, "min_lr": 0.0006, "alternate_filter": [0.00005, 0.0006]},
+  "shared_screen": {"vocab": 30000, "max_length": 280, "batch_size": 32, "lr": 0.002, "weight_decay": 0.0001, "epochs": 8, "patience": 2, "min_epochs": 2},
+  "screen_grid": {"cnn": [{"lr":0.001,"embed_dim":100}, {"lr":0.003,"embed_dim":160}], "lstm": [{"lr":0.001,"embed_dim":100}, {"lr":0.003,"embed_dim":160}]},
+  "backbone_seeds": [2026, 2027, 2028],
+  "device": "cpu",
+  "note": "No test labels/predictions are passed to selection code. Frozen Word2Vec experiment uses original corpus, not the alternate-filter corpus."
+}

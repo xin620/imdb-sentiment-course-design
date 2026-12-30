@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-29T17:26:38+08:00",
+  "python": "3.13.2",
+  "nbformat": "5.10.4",
+  "notebook": "notebooks/IMDB课程设计_完整复现.ipynb",
+  "code_cells": 12,
+  "executed_code_cells": 12,
+  "errors": 0,
+  "elapsed_seconds": 110.76,
+  "scope": "Frozen-artifact inference and consistency checks only; no retraining or refitting."
+}

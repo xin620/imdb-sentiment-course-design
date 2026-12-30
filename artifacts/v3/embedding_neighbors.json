@@ -1,0 +1,115 @@
+{
+  "scope": "post-hoc qualitative check; lexical groups chosen by the report author, not a separately pre-registered semantic benchmark",
+  "word_vectors": "W from the train-only SGNS run, already exported; no refit",
+  "metric": "1 - cosine_similarity after row-normalizing the existing vectors",
+  "groups": {
+    "positive": [
+      "good",
+      "great",
+      "wonderful",
+      "excellent",
+      "brilliant",
+      "amazing"
+    ],
+    "negative": [
+      "bad",
+      "terrible",
+      "worst",
+      "boring",
+      "waste"
+    ]
+  },
+  "positive_within_offdiagonal": {
+    "median": 0.30924320220947266,
+    "min": 0.039638638496398926,
+    "max": 0.6048523187637329,
+    "values": [
+      0.04645099863409996,
+      0.30924299359321594,
+      0.03963899984955788,
+      0.4014430046081543,
+      0.13506299257278442,
+      0.3018600046634674,
+      0.07150699943304062,
+      0.38597598671913147,
+      0.15659299492835999,
+      0.32973700761795044,
+      0.604852020740509,
+      0.42059600353240967,
+      0.4195230007171631,
+      0.15439000725746155,
+      0.5402969717979431
+    ]
+  },
+  "negative_within_offdiagonal": {
+    "median": 0.15123435854911804,
+    "min": 0.045226871967315674,
+    "max": 0.34624266624450684,
+    "values": [
+      0.1498750001192093,
+      0.04522699862718582,
+      0.07509099692106247,
+      0.288875013589859,
+      0.15259400010108948,
+      0.13701899349689484,
+      0.328914999961853,
+      0.1003670021891594,
+      0.3462429940700531,
+      0.2856369912624359
+    ]
+  },
+  "cross_without_shared_negative_anchors": {
+    "median": 0.2475508451461792,
+    "min": 0.034766972064971924,
+    "max": 0.6318827271461487,
+    "matrix": [
+      [
+        0.018202999606728554,
+        0.15441499650478363,
+        0.055629998445510864,
+        0.08120299875736237,
+        0.3078559935092926
+      ],
+      [
+        0.04070200026035309,
+        0.15103699266910553,
+        0.07818300276994705,
+        0.10462400317192078,
+        0.24755099415779114
+      ],
+      [
+        0.3234429955482483,
+        0.2955150008201599,
+        0.3552420139312744,
+        0.3023119866847992,
+        0.47570401430130005
+      ],
+      [
+        0.03476699814200401,
+        0.12531700730323792,
+        0.040456999093294144,
+        0.07366999983787537,
+        0.30962300300598145
+      ],
+      [
+        0.42103099822998047,
+        0.4936180114746094,
+        0.4300200045108795,
+        0.4734860062599182,
+        0.6318830251693726
+      ],
+      [
+        0.1379310041666031,
+        0.17339399456977844,
+        0.15891599655151367,
+        0.16861200332641602,
+        0.3311310112476349
+      ]
+    ],
+    "excluded_shared_anchors": [
+      "bad",
+      "waste"
+    ]
+  },
+  "note": "The table is descriptive and post-hoc. Neighborhood rank reflects center words as well as context, and many pairs cluster tightly. Scores do not establish a causal explanation or a general ranking versus the external representation."
+}

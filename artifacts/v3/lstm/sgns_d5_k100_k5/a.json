@@ -1,0 +1,60 @@
+{
+  "lr": 0.001,
+  "epochs": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "val": {
+        "accuracy": 0.5616,
+        "macro_f1": 0.551782238144313,
+        "balanced_accuracy": 0.5616,
+        "roc_auc": 0.5740768,
+        "log_loss": 0.690592943763913,
+        "confusion_matrix": [
+          [
+            887,
+            363
+          ],
+          [
+            733,
+            517
+          ]
+        ]
+      },
+      "train_loss": 0.6935114279958937
+    },
+    {
+      "epoch": 2,
+      "val": {
+        "accuracy": 0.566,
+        "macro_f1": 0.5575744477835907,
+        "balanced_accuracy": 0.566,
+        "roc_auc": 0.58286624,
+        "log_loss": 0.6848468852255145,
+        "confusion_matrix": [
+          [
+            880,
+            370
+          ],
+          [
+            715,
+            535
+          ]
+        ]
+      },
+      "train_loss": 0.6893112967173258
+    }
+  ],
+  "finished": true,
+  "best_ck": [
+    0.5575744477835907,
+    -0.6848468852255145
+  ],
+  "hidden": 64,
+  "layers": 1,
+  "bidirectional": true,
+  "embedding_dim": 100,
+  "seq_length": 220,
+  "batch_size": 64,
+  "weight_decay": 0.0001
+}

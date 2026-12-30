@@ -1,0 +1,1046 @@
+{
+  "version": "final-1",
+  "created": "2026-12-29 15:19:10",
+  "protocol": {
+    "train": 22500,
+    "val": 2500,
+    "test": 25000,
+    "seed": 2026,
+    "split": "original train stratified 90/10 plus untouched official test",
+    "evaluation": "threshold 0.5, validation-selected; complete official test reported",
+    "exact_raw_test_seen": 315,
+    "exact_raw_test_seen_train": 114,
+    "exact_raw_test_seen_val": 9,
+    "exact_raw_test_unseen": 24685,
+    "test_cross_split_text": "Exact raw text; avoid interpreting the seen subset as independent generalization."
+  },
+  "results": [
+    {
+      "kind": "tfidf",
+      "label": "TF-IDF + 逻辑回归",
+      "embedding": "TF-IDF (1,2), unigram or bigram search",
+      "meta_file": "tfidf/evaluation.json",
+      "prediction_file": "tfidf/test_predictions.npy",
+      "val": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9959999897599738,
+        "balanced_accuracy": 0.996,
+        "roc_auc": 0.99981056,
+        "log_loss": 0.13619190360646244,
+        "confusion_matrix": [
+          [
+            1247,
+            3
+          ],
+          [
+            7,
+            1243
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.89228,
+        "macro_f1": 0.8922799612207861,
+        "balanced_accuracy": 0.89228,
+        "roc_auc": 0.9576939712000001,
+        "log_loss": 0.28335648435107075,
+        "confusion_matrix": [
+          [
+            11146,
+            1354
+          ],
+          [
+            1339,
+            11161
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "ngram": [
+          1,
+          2
+        ],
+        "C": 4,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "fit_rows": 25000,
+        "fitted_features": 314733,
+        "train_val": {
+          "accuracy": 0.99372,
+          "macro_f1": 0.9937199937199938,
+          "balanced_accuracy": 0.99372,
+          "roc_auc": 0.9996939776,
+          "log_loss": 0.13837552110091073,
+          "confusion_matrix": [
+            [
+              12409,
+              91
+            ],
+            [
+              66,
+              12434
+            ]
+          ]
+        },
+        "transform": "raw, lowercase=False; regex positive lower-case tokens; English stop words; raw quotes retained",
+        "grid": [
+          "(np.float64(0.8939741975607184), -0.5, (1, 1), 0.5)",
+          "(np.float64(0.8999891828300148), -1, (1, 1), 1)",
+          "(np.float64(0.9051872419952828), -2, (1, 1), 2)",
+          "(np.float64(0.9015893559047347), -4, (1, 1), 4)",
+          "(np.float64(0.8915679214538829), -0.5, (1, 2), 0.5)",
+          "(np.float64(0.8975787619320742), -1, (1, 2), 1)",
+          "(np.float64(0.9039938556067589), -2, (1, 2), 2)",
+          "(np.float64(0.905997458171269), -4, (1, 2), 4)"
+        ],
+        "selection": "highest across-seed mean validation macro-F1; tie C lower; test not consulted"
+      },
+      "trainable_parameters": null,
+      "selected_epoch": null,
+      "frozen_embedding": false,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.8922827628114239,
+          "macro_f1": 0.8922792979251584,
+          "balanced_accuracy": 0.8922798518873823,
+          "roc_auc": 0.957706123500066,
+          "log_loss": 0.2833461891468914,
+          "confusion_matrix": [
+            [
+              10943,
+              1328
+            ],
+            [
+              1331,
+              11083
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.8920634920634921,
+          "macro_f1": 0.87188995215311,
+          "balanced_accuracy": 0.8967198131410581,
+          "roc_auc": 0.9602924748654412,
+          "log_loss": 0.28416326884366033,
+          "confusion_matrix": [
+            [
+              203,
+              26
+            ],
+            [
+              8,
+              78
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "cnn",
+      "label": "TextCNN",
+      "embedding": "TF-IDF (1,2), unigram or bigram search",
+      "meta_file": "cnn/random/evaluation.json",
+      "prediction_file": "cnn/random/test_predictions.npy",
+      "val": {
+        "accuracy": 0.8172,
+        "macro_f1": 0.8171297485642084,
+        "balanced_accuracy": 0.8171999999999999,
+        "roc_auc": 0.89566592,
+        "log_loss": 0.41877358770448575,
+        "confusion_matrix": [
+          [
+            997,
+            253
+          ],
+          [
+            204,
+            1046
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.81272,
+        "macro_f1": 0.812649197583796,
+        "balanced_accuracy": 0.81272,
+        "roc_auc": 0.8971321632,
+        "log_loss": 0.41474053329528854,
+        "confusion_matrix": [
+          [
+            9916,
+            2584
+          ],
+          [
+            2098,
+            10402
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "name": "cnn_random",
+        "kind": "cnn",
+        "embedding": "random",
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "candidate_loss": 0.41877358770448575,
+        "val": {
+          "accuracy": 0.8172,
+          "macro_f1": 0.8171297485642084,
+          "balanced_accuracy": 0.8171999999999999,
+          "roc_auc": 0.89566592,
+          "log_loss": 0.41877358770448575,
+          "confusion_matrix": [
+            [
+              997,
+              253
+            ],
+            [
+              204,
+              1046
+            ]
+          ]
+        },
+        "selected_checkpoint": "b.pt",
+        "selection": "highest validation macro-F1; lower validation log-loss tie; also reported mean validation log-loss over 2 epochs",
+        "val_history": [
+          [
+            0.7516,
+            0.7976
+          ],
+          [
+            0.7892,
+            0.8172
+          ]
+        ]
+      },
+      "trainable_parameters": null,
+      "selected_epoch": null,
+      "frozen_embedding": false,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.8127607859023699,
+          "macro_f1": 0.8126526697373915,
+          "balanced_accuracy": 0.8126488941661274,
+          "roc_auc": 0.8971073606410472,
+          "log_loss": 0.41471187679327004,
+          "confusion_matrix": [
+            [
+              9735,
+              2536
+            ],
+            [
+              2086,
+              10328
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.8095238095238095,
+          "macro_f1": 0.7846791833758658,
+          "balanced_accuracy": 0.8254290646897532,
+          "roc_auc": 0.9203818421854373,
+          "log_loss": 0.41698620235029354,
+          "confusion_matrix": [
+            [
+              181,
+              48
+            ],
+            [
+              12,
+              74
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "lstm",
+      "label": "BiLSTM",
+      "embedding": "TF-IDF (1,2), unigram or bigram search",
+      "meta_file": "lstm/random/evaluation.json",
+      "prediction_file": "lstm/random/test_predictions.npy",
+      "val": {
+        "accuracy": 0.7036,
+        "macro_f1": 0.7031154368914768,
+        "balanced_accuracy": 0.7036,
+        "roc_auc": 0.77854752,
+        "log_loss": 0.57023268143939,
+        "confusion_matrix": [
+          [
+            930,
+            320
+          ],
+          [
+            421,
+            829
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.69708,
+        "macro_f1": 0.6968093069833288,
+        "balanced_accuracy": 0.69708,
+        "roc_auc": 0.7682072,
+        "log_loss": 0.576676581246627,
+        "confusion_matrix": [
+          [
+            9087,
+            3413
+          ],
+          [
+            4160,
+            8340
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "selected_checkpoint": "b.pt",
+        "candidate_loss": 0.57023268143939,
+        "name": "lstm_random",
+        "kind": "lstm",
+        "embedding": "random",
+        "trainable_embedding": false
+      },
+      "trainable_parameters": null,
+      "selected_epoch": null,
+      "frozen_embedding": false,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.69657686854365,
+          "macro_f1": 0.6963772156929859,
+          "balanced_accuracy": 0.6967488008477052,
+          "roc_auc": 0.7680953246166728,
+          "log_loss": 0.576899340226129,
+          "confusion_matrix": [
+            [
+              8914,
+              3357
+            ],
+            [
+              4133,
+              8281
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.7365079365079366,
+          "macro_f1": 0.696795741571861,
+          "balanced_accuracy": 0.7207525134558749,
+          "roc_auc": 0.7790697674418605,
+          "log_loss": 0.5592200561386722,
+          "confusion_matrix": [
+            [
+              173,
+              56
+            ],
+            [
+              27,
+              59
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "cnn",
+      "label": "随机初始化 · CNN",
+      "embedding": "random",
+      "meta_file": "cnn/random/evaluation.json",
+      "prediction_file": "cnn/random/test_predictions.npy",
+      "val": {
+        "accuracy": 0.8172,
+        "macro_f1": 0.8171297485642084,
+        "balanced_accuracy": 0.8171999999999999,
+        "roc_auc": 0.89566592,
+        "log_loss": 0.41877358770448575,
+        "confusion_matrix": [
+          [
+            997,
+            253
+          ],
+          [
+            204,
+            1046
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.81272,
+        "macro_f1": 0.812649197583796,
+        "balanced_accuracy": 0.81272,
+        "roc_auc": 0.8971321632,
+        "log_loss": 0.41474053329528854,
+        "confusion_matrix": [
+          [
+            9916,
+            2584
+          ],
+          [
+            2098,
+            10402
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "name": "cnn_random",
+        "kind": "cnn",
+        "embedding": "random",
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "candidate_loss": 0.41877358770448575,
+        "val": {
+          "accuracy": 0.8172,
+          "macro_f1": 0.8171297485642084,
+          "balanced_accuracy": 0.8171999999999999,
+          "roc_auc": 0.89566592,
+          "log_loss": 0.41877358770448575,
+          "confusion_matrix": [
+            [
+              997,
+              253
+            ],
+            [
+              204,
+              1046
+            ]
+          ]
+        },
+        "selected_checkpoint": "b.pt",
+        "selection": "highest validation macro-F1; lower validation log-loss tie; also reported mean validation log-loss over 2 epochs",
+        "val_history": [
+          [
+            0.7516,
+            0.7976
+          ],
+          [
+            0.7892,
+            0.8172
+          ]
+        ]
+      },
+      "trainable_parameters": 77185,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.8127607859023699,
+          "macro_f1": 0.8126526697373915,
+          "balanced_accuracy": 0.8126488941661274,
+          "roc_auc": 0.8971073606410472,
+          "log_loss": 0.41471187679327004,
+          "confusion_matrix": [
+            [
+              9735,
+              2536
+            ],
+            [
+              2086,
+              10328
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.8095238095238095,
+          "macro_f1": 0.7846791833758658,
+          "balanced_accuracy": 0.8254290646897532,
+          "roc_auc": 0.9203818421854373,
+          "log_loss": 0.41698620235029354,
+          "confusion_matrix": [
+            [
+              181,
+              48
+            ],
+            [
+              12,
+              74
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "lstm",
+      "label": "随机初始化 · BiLSTM",
+      "embedding": "random",
+      "meta_file": "lstm/random/evaluation.json",
+      "prediction_file": "lstm/random/test_predictions.npy",
+      "val": {
+        "accuracy": 0.7036,
+        "macro_f1": 0.7031154368914768,
+        "balanced_accuracy": 0.7036,
+        "roc_auc": 0.77854752,
+        "log_loss": 0.57023268143939,
+        "confusion_matrix": [
+          [
+            930,
+            320
+          ],
+          [
+            421,
+            829
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.69708,
+        "macro_f1": 0.6968093069833288,
+        "balanced_accuracy": 0.69708,
+        "roc_auc": 0.7682072,
+        "log_loss": 0.576676581246627,
+        "confusion_matrix": [
+          [
+            9087,
+            3413
+          ],
+          [
+            4160,
+            8340
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "selected_checkpoint": "b.pt",
+        "candidate_loss": 0.57023268143939,
+        "name": "lstm_random",
+        "kind": "lstm",
+        "embedding": "random",
+        "trainable_embedding": false
+      },
+      "trainable_parameters": 85250,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.69657686854365,
+          "macro_f1": 0.6963772156929859,
+          "balanced_accuracy": 0.6967488008477052,
+          "roc_auc": 0.7680953246166728,
+          "log_loss": 0.576899340226129,
+          "confusion_matrix": [
+            [
+              8914,
+              3357
+            ],
+            [
+              4133,
+              8281
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.7365079365079366,
+          "macro_f1": 0.696795741571861,
+          "balanced_accuracy": 0.7207525134558749,
+          "roc_auc": 0.7790697674418605,
+          "log_loss": 0.5592200561386722,
+          "confusion_matrix": [
+            [
+              173,
+              56
+            ],
+            [
+              27,
+              59
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "cnn",
+      "label": "本地 Word2Vec (100 维) · CNN",
+      "embedding": "local100",
+      "meta_file": "cnn/w2v100/evaluation.json",
+      "prediction_file": "cnn/w2v100/test_predictions.npy",
+      "val": {
+        "accuracy": 0.8084,
+        "macro_f1": 0.8074126895979854,
+        "balanced_accuracy": 0.8084,
+        "roc_auc": 0.89860096,
+        "log_loss": 0.4173667399132979,
+        "confusion_matrix": [
+          [
+            921,
+            329
+          ],
+          [
+            150,
+            1100
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.81104,
+        "macro_f1": 0.8101930357719429,
+        "balanced_accuracy": 0.81104,
+        "roc_auc": 0.9024637247999999,
+        "log_loss": 0.41156614195364133,
+        "confusion_matrix": [
+          [
+            9303,
+            3197
+          ],
+          [
+            1527,
+            10973
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "name": "cnn_w2v100",
+        "kind": "cnn",
+        "embedding": "w2v100",
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "candidate_loss": 0.4173667399132979,
+        "val": {
+          "accuracy": 0.8084,
+          "macro_f1": 0.8074126895979854,
+          "balanced_accuracy": 0.8084,
+          "roc_auc": 0.89860096,
+          "log_loss": 0.4173667399132979,
+          "confusion_matrix": [
+            [
+              921,
+              329
+            ],
+            [
+              150,
+              1100
+            ]
+          ]
+        },
+        "selected_checkpoint": "b.pt",
+        "selection": "highest validation macro-F1; lower validation log-loss tie; also reported mean validation log-loss over 2 epochs",
+        "val_history": [
+          [
+            0.7508,
+            0.7924
+          ],
+          [
+            0.7828,
+            0.8084
+          ]
+        ]
+      },
+      "trainable_parameters": 77185,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": false,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.8114644520964148,
+          "macro_f1": 0.8105110195165156,
+          "balanced_accuracy": 0.8110807522407246,
+          "roc_auc": 0.9023458954447935,
+          "log_loss": 0.4111906680443304,
+          "confusion_matrix": [
+            [
+              9140,
+              3131
+            ],
+            [
+              1523,
+              10891
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7620435120435121,
+          "balanced_accuracy": 0.8326393825530618,
+          "roc_auc": 0.9373920991164822,
+          "log_loss": 0.44099018465630835,
+          "confusion_matrix": [
+            [
+              163,
+              66
+            ],
+            [
+              4,
+              82
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "lstm",
+      "label": "本地 Word2Vec (100 维) · BiLSTM",
+      "embedding": "local100",
+      "meta_file": "lstm/w2v100/evaluation.json",
+      "prediction_file": "lstm/w2v100/test_predictions.npy",
+      "val": {
+        "accuracy": 0.7248,
+        "macro_f1": 0.7245840739139485,
+        "balanced_accuracy": 0.7248,
+        "roc_auc": 0.79730816,
+        "log_loss": 0.5467024274362474,
+        "confusion_matrix": [
+          [
+            871,
+            379
+          ],
+          [
+            309,
+            941
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7262,
+        "macro_f1": 0.7257115361320053,
+        "balanced_accuracy": 0.7262,
+        "roc_auc": 0.8017387008,
+        "log_loss": 0.5416314547482558,
+        "confusion_matrix": [
+          [
+            8550,
+            3950
+          ],
+          [
+            2895,
+            9605
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "selected_checkpoint": "b.pt",
+        "candidate_loss": 0.5467024274362474,
+        "name": "lstm_w2v100",
+        "kind": "lstm",
+        "embedding": "w2v100",
+        "trainable_embedding": false
+      },
+      "trainable_parameters": 85250,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": false,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.7265545878063602,
+          "macro_f1": 0.7259691179573675,
+          "balanced_accuracy": 0.7263111959117454,
+          "roc_auc": 0.8018400759067383,
+          "log_loss": 0.5413847833693335,
+          "confusion_matrix": [
+            [
+              8397,
+              3874
+            ],
+            [
+              2876,
+              9538
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.6984126984126984,
+          "macro_f1": 0.6741225538773155,
+          "balanced_accuracy": 0.7235960190921094,
+          "roc_auc": 0.7938966182593683,
+          "log_loss": 0.5609618769345944,
+          "confusion_matrix": [
+            [
+              153,
+              76
+            ],
+            [
+              19,
+              67
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "cnn",
+      "label": "训练语料自训练 SGNS (100 维) · CNN",
+      "embedding": "sgns",
+      "meta_file": "cnn/sgns_d5_k100_k5/evaluation.json",
+      "prediction_file": "cnn/sgns_d5_k100_k5/test_predictions.npy",
+      "val": {
+        "accuracy": 0.6432,
+        "macro_f1": 0.6381270625134687,
+        "balanced_accuracy": 0.6432,
+        "roc_auc": 0.6965004800000001,
+        "log_loss": 0.6535248178256753,
+        "confusion_matrix": [
+          [
+            656,
+            594
+          ],
+          [
+            298,
+            952
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.63484,
+        "macro_f1": 0.6279463464348337,
+        "balanced_accuracy": 0.63484,
+        "roc_auc": 0.7000619296000001,
+        "log_loss": 0.6515724230033131,
+        "confusion_matrix": [
+          [
+            6234,
+            6266
+          ],
+          [
+            2863,
+            9637
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "name": "cnn_sgns_d5_k100_k5",
+        "kind": "cnn",
+        "embedding": "sgns_d5_k100_k5",
+        "candidate": "a",
+        "lr": 0.001,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "candidate_loss": 0.6535248178256753,
+        "val": {
+          "accuracy": 0.6432,
+          "macro_f1": 0.6381270625134687,
+          "balanced_accuracy": 0.6432,
+          "roc_auc": 0.6965004800000001,
+          "log_loss": 0.6535248178256753,
+          "confusion_matrix": [
+            [
+              656,
+              594
+            ],
+            [
+              298,
+              952
+            ]
+          ]
+        },
+        "selected_checkpoint": "a.pt",
+        "selection": "highest validation macro-F1; lower validation log-loss tie; also reported mean validation log-loss over 2 epochs",
+        "val_history": [
+          [
+            0.564,
+            0.6432
+          ],
+          [
+            0.5484,
+            0.6364
+          ]
+        ]
+      },
+      "trainable_parameters": 77185,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.6360947944095605,
+          "macro_f1": 0.628879222854839,
+          "balanced_accuracy": 0.6353083577329688,
+          "roc_auc": 0.7004784064227421,
+          "log_loss": 0.6511032663205617,
+          "confusion_matrix": [
+            [
+              6130,
+              6141
+            ],
+            [
+              2842,
+              9572
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.5365079365079365,
+          "macro_f1": 0.5292925571112749,
+          "balanced_accuracy": 0.6049812125520463,
+          "roc_auc": 0.6741139433329948,
+          "log_loss": 0.6883379236817823,
+          "confusion_matrix": [
+            [
+              104,
+              125
+            ],
+            [
+              21,
+              65
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    },
+    {
+      "kind": "lstm",
+      "label": "训练语料自训练 SGNS (100 维) · BiLSTM",
+      "embedding": "sgns",
+      "meta_file": "lstm/sgns_d5_k100_k5/evaluation.json",
+      "prediction_file": "lstm/sgns_d5_k100_k5/test_predictions.npy",
+      "val": {
+        "accuracy": 0.5856,
+        "macro_f1": 0.5853282407158356,
+        "balanced_accuracy": 0.5856,
+        "roc_auc": 0.5945254400000001,
+        "log_loss": 0.6804884806253897,
+        "confusion_matrix": [
+          [
+            764,
+            486
+          ],
+          [
+            550,
+            700
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.57992,
+        "macro_f1": 0.5799150288824858,
+        "balanced_accuracy": 0.57992,
+        "roc_auc": 0.6113857696,
+        "log_loss": 0.6745834280696581,
+        "confusion_matrix": [
+          [
+            7292,
+            5208
+          ],
+          [
+            5294,
+            7206
+          ]
+        ],
+        "raw_unseen": 24685,
+        "exact_seen_ci": 315
+      },
+      "params": {
+        "candidate": "b",
+        "lr": 0.002,
+        "candidate_epoch": 2,
+        "selected_epoch": 2,
+        "selected_checkpoint": "b.pt",
+        "candidate_loss": 0.6804884806253897,
+        "name": "lstm_sgns_d5_k100_k5",
+        "kind": "lstm",
+        "embedding": "sgns_d5_k100_k5",
+        "trainable_embedding": false
+      },
+      "trainable_parameters": 85250,
+      "selected_epoch": 2,
+      "frozen_embedding": true,
+      "clean_enough": true,
+      "metrics_uaf": {
+        "unseen": {
+          "accuracy": 0.5803929511849302,
+          "macro_f1": 0.580392796246486,
+          "balanced_accuracy": 0.5804159493691793,
+          "roc_auc": 0.6118843236775019,
+          "log_loss": 0.6743730752460415,
+          "confusion_matrix": [
+            [
+              7171,
+              5100
+            ],
+            [
+              5258,
+              7156
+            ]
+          ]
+        },
+        "seen_in_other_split": {
+          "accuracy": 0.5428571428571428,
+          "macro_f1": 0.5183895353775588,
+          "balanced_accuracy": 0.5548898141565959,
+          "roc_auc": 0.574845130496598,
+          "log_loss": 0.6910677437870509,
+          "confusion_matrix": [
+            [
+              121,
+              108
+            ],
+            [
+              36,
+              50
+            ]
+          ]
+        },
+        "note": "Exact raw text match; descriptive subset only, not a new training/test experiment."
+      }
+    }
+  ],
+  "paired": {
+    "comparisons": {
+      "TextCNN | BiLSTM": {
+        "both_correct": 15858,
+        "cnn_correct_only": 4460,
+        "other_correct_only": 1569,
+        "both_wrong": 3113,
+        "note": "Fixed held-out test; observations are not used for selection."
+      },
+      "随机初始化 · CNN | 随机初始化 · BiLSTM": {
+        "both_correct": 15858,
+        "cnn_correct_only": 4460,
+        "other_correct_only": 1569,
+        "both_wrong": 3113,
+        "note": "Fixed held-out test; observations are not used for selection."
+      },
+      "本地 Word2Vec (100 维) · CNN | 本地 Word2Vec (100 维) · BiLSTM": {
+        "both_correct": 16718,
+        "cnn_correct_only": 3558,
+        "other_correct_only": 1437,
+        "both_wrong": 3287,
+        "note": "Fixed held-out test; observations are not used for selection."
+      }
+    }
+  }
+}

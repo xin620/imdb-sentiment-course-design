@@ -1,0 +1,290 @@
+{
+  "word2vec_100": {
+    "name": "word2vec_100",
+    "epochs_trained": 1,
+    "last_epoch": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "batches": 400,
+        "training_examples": 12800,
+        "train_loss": 0.6586104787886142,
+        "train_seconds": 54.58038679999299,
+        "validation": {
+          "accuracy": 0.71792,
+          "macro_f1": 0.7178071228491396,
+          "balanced_accuracy": 0.71792,
+          "roc_auc": 0.791679488,
+          "log_loss": 0.5884882211685181,
+          "confusion_matrix": [
+            [
+              2306,
+              819
+            ],
+            [
+              944,
+              2181
+            ]
+          ]
+        },
+        "lr": 0.001
+      }
+    ],
+    "validation": {
+      "accuracy": 0.71792,
+      "macro_f1": 0.7178071228491396,
+      "balanced_accuracy": 0.71792,
+      "roc_auc": 0.791679488,
+      "log_loss": 0.5884882211685181,
+      "confusion_matrix": [
+        [
+          2306,
+          819
+        ],
+        [
+          944,
+          2181
+        ]
+      ]
+    },
+    "params": 86977,
+    "representation_dim": 100,
+    "matrix_rows": 30000,
+    "seconds": 59.82856209995225,
+    "official_test": {
+      "accuracy": 0.72428,
+      "macro_f1": 0.7242389557261703,
+      "balanced_accuracy": 0.72428,
+      "roc_auc": 0.796433088,
+      "log_loss": 0.5842851996421814,
+      "confusion_matrix": [
+        [
+          9206,
+          3294
+        ],
+        [
+          3599,
+          8901
+        ]
+      ]
+    },
+    "protocol": "same IMDB 25k train/25k test; fixed 20% stratified validation slice with seed 2026; fixed matrix; shared CNN config, init seed, batch budget; validation checkpoint",
+    "source": "unlabeled sequence encoding at the vocabulary level; embedding word2vec tokens built only from the training partition"
+  },
+  "final_sgns32_d3": {
+    "name": "final_sgns32_d3",
+    "epochs_trained": 1,
+    "last_epoch": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "batches": 400,
+        "training_examples": 12800,
+        "train_loss": 0.6862878075242043,
+        "train_seconds": 23.249764799838886,
+        "validation": {
+          "accuracy": 0.67568,
+          "macro_f1": 0.6673850056596073,
+          "balanced_accuracy": 0.6756800000000001,
+          "roc_auc": 0.7677261823999999,
+          "log_loss": 0.658678412437439,
+          "confusion_matrix": [
+            [
+              2605,
+              520
+            ],
+            [
+              1507,
+              1618
+            ]
+          ]
+        },
+        "lr": 0.001
+      }
+    ],
+    "validation": {
+      "accuracy": 0.67568,
+      "macro_f1": 0.6673850056596073,
+      "balanced_accuracy": 0.6756800000000001,
+      "roc_auc": 0.7677261823999999,
+      "log_loss": 0.658678412437439,
+      "confusion_matrix": [
+        [
+          2605,
+          520
+        ],
+        [
+          1507,
+          1618
+        ]
+      ]
+    },
+    "params": 28225,
+    "representation_dim": 32,
+    "matrix_rows": 30000,
+    "seconds": 25.726835099980235,
+    "official_test": {
+      "accuracy": 0.67768,
+      "macro_f1": 0.6702040827231691,
+      "balanced_accuracy": 0.6776800000000001,
+      "roc_auc": 0.7694185792,
+      "log_loss": 0.658237874507904,
+      "confusion_matrix": [
+        [
+          10353,
+          2147
+        ],
+        [
+          5911,
+          6589
+        ]
+      ]
+    },
+    "protocol": "same IMDB 25k train/25k test; fixed 20% stratified validation slice with seed 2026; fixed matrix; shared CNN config, init seed, batch budget; validation checkpoint",
+    "source": "unlabeled sequence encoding at the vocabulary level; embedding word2vec tokens built only from the training partition"
+  },
+  "final_sgns32_d1": {
+    "name": "final_sgns32_d1",
+    "epochs_trained": 1,
+    "last_epoch": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "batches": 400,
+        "training_examples": 12800,
+        "train_loss": 0.6886426934599876,
+        "train_seconds": 18.999352099839598,
+        "validation": {
+          "accuracy": 0.652,
+          "macro_f1": 0.6362379785934129,
+          "balanced_accuracy": 0.652,
+          "roc_auc": 0.7608335359999999,
+          "log_loss": 0.6691339015960693,
+          "confusion_matrix": [
+            [
+              2688,
+              437
+            ],
+            [
+              1738,
+              1387
+            ]
+          ]
+        },
+        "lr": 0.001
+      }
+    ],
+    "validation": {
+      "accuracy": 0.652,
+      "macro_f1": 0.6362379785934129,
+      "balanced_accuracy": 0.652,
+      "roc_auc": 0.7608335359999999,
+      "log_loss": 0.6691339015960693,
+      "confusion_matrix": [
+        [
+          2688,
+          437
+        ],
+        [
+          1738,
+          1387
+        ]
+      ]
+    },
+    "params": 28225,
+    "representation_dim": 32,
+    "matrix_rows": 30000,
+    "seconds": 21.145003499928862,
+    "official_test": {
+      "accuracy": 0.661,
+      "macro_f1": 0.6474739364940058,
+      "balanced_accuracy": 0.661,
+      "roc_auc": 0.7668058784,
+      "log_loss": 0.668563961982727,
+      "confusion_matrix": [
+        [
+          10711,
+          1789
+        ],
+        [
+          6686,
+          5814
+        ]
+      ]
+    },
+    "protocol": "same IMDB 25k train/25k test; fixed 20% stratified validation slice with seed 2026; fixed matrix; shared CNN config, init seed, batch budget; validation checkpoint",
+    "source": "unlabeled sequence encoding at the vocabulary level; embedding word2vec tokens built only from the training partition"
+  },
+  "final_sgns32_d10": {
+    "name": "final_sgns32_d10",
+    "epochs_trained": 1,
+    "last_epoch": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "batches": 400,
+        "training_examples": 12800,
+        "train_loss": 0.6881466396152973,
+        "train_seconds": 18.23326230002567,
+        "validation": {
+          "accuracy": 0.64656,
+          "macro_f1": 0.6274080437654574,
+          "balanced_accuracy": 0.64656,
+          "roc_auc": 0.7563069439999999,
+          "log_loss": 0.6683185696601868,
+          "confusion_matrix": [
+            [
+              2729,
+              396
+            ],
+            [
+              1813,
+              1312
+            ]
+          ]
+        },
+        "lr": 0.001
+      }
+    ],
+    "validation": {
+      "accuracy": 0.64656,
+      "macro_f1": 0.6274080437654574,
+      "balanced_accuracy": 0.64656,
+      "roc_auc": 0.7563069439999999,
+      "log_loss": 0.6683185696601868,
+      "confusion_matrix": [
+        [
+          2729,
+          396
+        ],
+        [
+          1813,
+          1312
+        ]
+      ]
+    },
+    "params": 28225,
+    "representation_dim": 32,
+    "matrix_rows": 30000,
+    "seconds": 20.612253200029954,
+    "official_test": {
+      "accuracy": 0.65588,
+      "macro_f1": 0.6388223062356234,
+      "balanced_accuracy": 0.65588,
+      "roc_auc": 0.7604423936,
+      "log_loss": 0.6679946184158325,
+      "confusion_matrix": [
+        [
+          10915,
+          1585
+        ],
+        [
+          7018,
+          5482
+        ]
+      ]
+    },
+    "protocol": "same IMDB 25k train/25k test; fixed 20% stratified validation slice with seed 2026; fixed matrix; shared CNN config, init seed, batch budget; validation checkpoint",
+    "source": "unlabeled sequence encoding at the vocabulary level; embedding word2vec tokens built only from the training partition"
+  }
+}

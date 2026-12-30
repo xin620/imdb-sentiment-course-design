@@ -1,0 +1,42 @@
+{
+  "ngram": [
+    1,
+    2
+  ],
+  "C": 4,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "fit_rows": 25000,
+  "fitted_features": 314733,
+  "train_val": {
+    "accuracy": 0.99372,
+    "macro_f1": 0.9937199937199938,
+    "balanced_accuracy": 0.99372,
+    "roc_auc": 0.9996939776,
+    "log_loss": 0.13837552110091073,
+    "confusion_matrix": [
+      [
+        12409,
+        91
+      ],
+      [
+        66,
+        12434
+      ]
+    ]
+  },
+  "transform": "raw, lowercase=False; regex positive lower-case tokens; English stop words; raw quotes retained",
+  "grid": [
+    "(np.float64(0.8939741975607184), -0.5, (1, 1), 0.5)",
+    "(np.float64(0.8999891828300148), -1, (1, 1), 1)",
+    "(np.float64(0.9051872419952828), -2, (1, 1), 2)",
+    "(np.float64(0.9015893559047347), -4, (1, 1), 4)",
+    "(np.float64(0.8915679214538829), -0.5, (1, 2), 0.5)",
+    "(np.float64(0.8975787619320742), -1, (1, 2), 1)",
+    "(np.float64(0.9039938556067589), -2, (1, 2), 2)",
+    "(np.float64(0.905997458171269), -4, (1, 2), 4)"
+  ],
+  "selection": "highest across-seed mean validation macro-F1; tie C lower; test not consulted"
+}

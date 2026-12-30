@@ -1,0 +1,36 @@
+{
+  "experiment": "tfidf_lr",
+  "name": "TF-IDF + LR",
+  "params": {
+    "ngram": [
+      1,
+      1
+    ],
+    "C": 0.5
+  },
+  "vocab_size": 46754,
+  "val": {
+    "features": 44643,
+    "accuracy": 0.894,
+    "macro_f1": 0.8939741975607184,
+    "balanced_accuracy": 0.8939999999999999,
+    "roc_auc": 0.9572691200000001,
+    "log_loss": 0.348037987947464,
+    "confusion_matrix": [
+      [
+        1098,
+        152
+      ],
+      [
+        113,
+        1137
+      ]
+    ]
+  },
+  "val_mean_f1": 0.9004852063029393,
+  "selected_with_validation_only": true,
+  "fit_rows": 25000,
+  "threshold": 0.5,
+  "parameter_count_clf": 46754,
+  "feature_matrix_nnz": 2209428
+}

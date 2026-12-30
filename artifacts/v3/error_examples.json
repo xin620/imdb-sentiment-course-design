@@ -1,0 +1,98 @@
+[
+  {
+    "short": "悲观背景下仍有赞赏",
+    "why": "评价依赖句内功能词与作者态度",
+    "reader_note": "引用的开头主要描述黑暗、痛苦的剧情，后面才出现对作品的明确赞赏。整段低于 220 词的细粒度分词上限，不能把模型误判直接归因于截断。开头的 worst 描述生活，不是评论者对影片质量的总体判断。",
+    "test_index": 16700,
+    "text": "Another demonstration of Kurosawa's genius, his first colour film is a darkly surreal look into the tragic lives of Tokyo slum dwellers, essentially a series of interweaving vignettes depicting several groups of people eking out a perilous existence in a harsh and uncaring post-war shanty town. Swinging from comedy to tragedy and back, this film shows how people deal with the worst kind of life each in their own way, mostly retreating into themselves and living in the fantasy worlds of their own heads, withdrawing emotionally from those around them or drowning themselves in alcohol. Mixing kitchen-sink realism with Kabuki-esque theatrics, Kurosawa toys expertly with the emotions of his audience, drawing tears and laughter with equal deftness. A wonderful, draining experience.",
+    "quote": "Another demonstration of Kurosawa's genius, his first colour film is a darkly surreal look into the tragic lives of Tokyo slum dwellers, essentially a series of interweaving vignettes depicting several groups of people eking out a perilous existence in a harsh and uncaring post-war shanty town. Swinging from comedy to tragedy and back, this film shows how people deal with the worst […]",
+    "true": 1,
+    "pred": 0,
+    "predictions": {
+      "TFIDF": 1,
+      "CNN_random": 0,
+      "BiLSTM_random": 0,
+      "CNN_w2v100": 1,
+      "CNN_sgns": 1
+    },
+    "architecture_predictions": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "model_scores": [
+      0.9243618845939636,
+      0.45165640115737915,
+      0.4964808523654938,
+      0.7691490650177002,
+      0.6917548179626465
+    ],
+    "note": "原文和预测均可逐行对照；所取节选为实质删节，以省略号标记。"
+  },
+  {
+    "short": "局部肯定掩盖总体否定",
+    "why": "评价对象和关联跨度需要共同判断",
+    "reader_note": "影片题材和多数方面受到批评，表演被描述为一般，末尾却给了一个有限的优点。随机初始化的 CNN 和 BiLSTM 都误判为正面。这个案例提示跨句转折和评价对象可能重要，但不能证明它们漏看某一段原文。",
+    "test_index": 781,
+    "text": "There is a reason this went straight to video- the story is smarmy, Nick Cage plays Johnny in a sleazy way- sex in churches, and other scenes that border on tasteless(like the scene in the laundry room) taint this movie. Judge Reinhold as the cuckold is okay- but the movie itself with its themes of degradation and revenge are not well done. But it is a good film for trivia contests- because so few people saw it.",
+    "quote": "There is a reason this went straight to video- the story is smarmy, Nick Cage plays Johnny in a sleazy way- sex in churches, and other scenes that border on tasteless(like the scene in the laundry room) taint this movie. Judge Reinhold as the cuckold is okay- but the movie itself with its themes of degradation […]",
+    "true": 0,
+    "pred": 1,
+    "predictions": {
+      "TFIDF": 0,
+      "CNN_random": 1,
+      "BiLSTM_random": 1,
+      "CNN_w2v100": 1,
+      "CNN_sgns": 1
+    },
+    "architecture_predictions": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "model_scores": [
+      0.40889841318130493,
+      0.7747559547424316,
+      0.7926194071769714,
+      0.9329504370689392,
+      0.5302740335464478
+    ],
+    "note": "原文和预测均可逐行对照；所取节选为实质删节，以省略号标记。"
+  },
+  {
+    "short": "本地预训练 CNN 的阈值边界",
+    "why": "局部误分不能直接等同于预训练全面有效或无效",
+    "reader_note": "本例测试标签为正面，CNN w2v100 的正类概率为 0.499977，略低于 0.5 阈值而误分；BiLSTM w2v100 预测正确。这个案例提示我们同时检查多种架构和指标，避免用单个例子的分数断言整体收益。",
+    "test_index": 15906,
+    "text": "Soylent Green is a classic. I have been waiting for someone to re-do it.They seem to be remaking sci-fi classics these days (i.e. War of the Worlds)and I am hoping some director/producer will re-do Soylent Green. With todays computer animation and technology, it would have the potential to be a great picture. Anti-Utopian films may not be that far-fetched. The human race breeds like roaches with no outside influence to curtail it. We, as humans, have the option of putting the kibosh on the procreation of lesser species if they get out of hand, but there's nothing to control human breeding except for ourselves. Despite all the diseases, wars, abortions, birth control, etc. the human race still multiplies like bacteria in a petri dish. Classic Malthusian economics states that any species, including humans, will multiply beyond their means of subsistence. 6 billion and growing....that's obscene.",
+    "quote": "Soylent Green is a classic. I have been waiting for someone to re-do it.They seem to be remaking sci-fi classics these days (i.e. War of the Worlds)and I am hoping some director/producer will re-do Soylent Green. With todays computer animation and technology, it would have the potential to be a great picture.",
+    "true": 1,
+    "pred": 1,
+    "predictions": {
+      "TFIDF": 1,
+      "CNN_random": 1,
+      "BiLSTM_random": 0,
+      "CNN_w2v100": 0,
+      "CNN_sgns": 1
+    },
+    "architecture_predictions": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "model_scores": [
+      0.7496259212493896,
+      0.5375246405601501,
+      0.3620401918888092,
+      0.49997711181640625,
+      0.5382676720619202
+    ],
+    "note": "原文和预测均可逐行对照；所取节选为实质删节，以省略号标记。"
+  }
+]
