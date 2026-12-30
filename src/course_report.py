@@ -11,6 +11,7 @@ from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 V = json.loads((ROOT/'artifacts/v3/results.json').read_text(encoding='utf-8'))
 R = V['results']; OUT = ROOT/'reports'; OUT.mkdir(exist_ok=True)
 TEAL='087F8C'; INK='182B3A'; ORANGE='D96738'; MUTED='415C69'; BORDER='D6E1E6'; PALE='F0F6F8'; WHITE='FFFFFF'
+REPOSITORY_URL = 'https://github.com/xin620/imdb-sentiment-course-design'
 
 REFERENCES = [
     'Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. Learning Word Vectors for Sentiment Analysis[C]//Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies. Portland, Oregon, USA: Association for Computational Linguistics, 2011: 142–150. https://aclanthology.org/P11-1015/',
@@ -43,6 +45,20 @@ def pct(r): return pc(r['test']['accuracy'])
 def val(r): return pc(r['val']['accuracy'])
 def by(kind, emb): return next(r for r in R if r['kind']==kind and r['embedding']==emb)
 def rgb(hex_color): return RGBColor.from_string(hex_color)
+
+
+def add_hyperlink(paragraph, text, url, size=10.5):
+    """Append a clickable external hyperlink to an existing paragraph."""
+    rid = paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement('w:hyperlink'); link.set(qn('r:id'), rid)
+    run = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
+    color = OxmlElement('w:color'); color.set(qn('w:val'), TEAL); rpr.append(color)
+    underline = OxmlElement('w:u'); underline.set(qn('w:val'), 'single'); rpr.append(underline)
+    sz = OxmlElement('w:sz'); sz.set(qn('w:val'), str(int(size * 2))); rpr.append(sz)
+    run.append(rpr)
+    t = OxmlElement('w:t'); t.text = text; t.set(qn('xml:space'), 'preserve'); run.append(t)
+    link.append(run); paragraph._p.append(link)
+    return link
 
 
 def fmt_table(table, widths=None, accents=True, font=9):
@@ -270,6 +286,9 @@ def references(doc):
         nr.bold = True; nr.font.size = Pt(8.8); nr.font.color.rgb = rgb(TEAL)
         rr = t.add_run(item)
         rr.font.size = Pt(8.8)
+    repo = doc.add_paragraph(style='Normal'); repo.paragraph_format.space_before = Pt(10)
+    lead = repo.add_run('公开代码仓库：'); lead.bold = True; lead.font.size = Pt(9.5); lead.font.color.rgb = rgb(TEAL)
+    add_hyperlink(repo, REPOSITORY_URL, REPOSITORY_URL, size=9.5)
 
 
 def make_cover():
@@ -307,7 +326,8 @@ def build_doc():
     z=d.add_paragraph(); rr=z.add_run('课程设计实验报告'); rr.font.size=Pt(21); rr.bold=True; rr.font.color.rgb=rgb(TEAL)
     p(d,'从 TF-IDF 到 TextCNN 与 BiLSTM，再到只用训练语料训练的词表示。', '共同数据、真实训练与可核验结果  ')
     d.add_picture(str(ROOT/'results/figures/final/cover.png'),width=Inches(6.45))
-    p(d,'项目配置','自然语言处理 · 深度学习实验  |  Python / scikit-learn / PyTorch  |  最终版本：v3')
+    repo = p(d,'自然语言处理课程设计  |  Python / scikit-learn / PyTorch  |  v3  |  ','项目配置：')
+    add_hyperlink(repo, 'GitHub 仓库', REPOSITORY_URL, size=10.5)
     note(d,'可核验产物：25,000 条官方测试原文、统一顺序的预测概率、冻结的模型检查点，以及内置输出的 Jupyter Notebook。前序冻结模型与本次训练分开保存。')
     # Dataset + protocol
     page(d,'01  研究问题与数据协议','保留原始官方测试；不从结果反推实验方法。')

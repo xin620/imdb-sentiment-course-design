@@ -2,6 +2,8 @@
 
 本项目完成英文影评的二分类情感分析（负面 `0` / 正面 `1`），采用官方 IMDb 评论的固定划分，包含数据检查、TF-IDF 强基线、两种神经网络、自训练 SGNS 词向量输入对照，以及在 **JupyterLab** 中可查看和运行的已执行 Notebook。当前最终产物为 `v3`。
 
+**公开 GitHub 仓库**：[xin620/imdb-sentiment-course-design](https://github.com/xin620/imdb-sentiment-course-design)
+
 ## 先看这些
 
 | 交付物 | 说明 |
