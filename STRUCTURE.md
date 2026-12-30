@@ -19,6 +19,7 @@
 │   ├── course_results.py              # 聚合冻结 v3 产物、重算指标、绘图与 Notebook 核对
 │   ├── course_notebook.py             # 生成并执行完整复现 Notebook
 │   ├── course_report.py               # 生成 Word 报告（含核心代码附录）与答辩 PPT
+│   ├── course_defense_guide.py        # 生成答辩详解 Word（架构图、源码导读、讲稿与问答）
 │   ├── course_examples.py             # 预测/错误样例的复核材料
 │   ├── common.py, data.py, vocab.py   # 数据读取、切分、清洗与词表
 │   ├── baseline.py, models.py, word2vec.py, network.py  # 历史算法组件与基线
@@ -38,11 +39,13 @@
 │       └── <输入>/                    # evaluation.json、training.json、test_predictions.npy 等
 ├── results/
 │   ├── figures/final/                 # 报告实际使用的 6 张最终图
+│   ├── figures/defense/               # 答辩详解使用的流程图、TextCNN、BiLSTM 与 SGNS 结构图
 │   ├── logs/                          # 训练/搜索日志
 │   ├── metrics/, tables/, models/     # 历史与中间产物；v3 以 artifacts/v3 为准
 │   └── ...
 ├── reports/
 │   ├── IMDB电影评论情感分类_课程设计报告.docx
+│   ├── IMDB电影评论情感分类_答辩详解.docx
 │   ├── IMDB电影评论情感分类_课程答辩.pptx
 │   └── v2/                            # 旧版报告，仅追溯
 ├── tests/
@@ -58,6 +61,7 @@
 - **TF-IDF 最终模型**：`artifacts/v3/tfidf/selection.json` 记录选型，最终向量器/分类器在 train+val 上重拟合；其验证子集 99.60% 是拟合内指标。
 - **隔离标记**：`results.json` 中 `embedding == "local100"` 的两行 `clean_enough` 为 `false`，表示其预训练元数据覆盖 50,000 行全量文本（含测试），只能作为诊断。SGNS 只读取 22,500 条训练原文。
 - **报告与幻灯片**：由 `python -m src.course_report` 根据冻结结果和 `results/figures/final/` 生成；报告附录 B 的代码片段来自最终源码摘录，并在正文中给出源文件行号。
+- **答辩详解**：由 `python -m src.course_defense_guide` 生成，使用冻结结果、`results/figures/defense/` 结构图与 `results/figures/final/` 实验图，包含 43 页、6 张图、36 张表及 Q01–Q60 追问题库。
 - **引用与声明**：报告设有独立的 9 条参考文献页，正文以 `[1]`–`[9]` 标注来源；AI 辅助范围见根目录的 `AI_USE.md`。
 
 ## 历史材料与避免混用

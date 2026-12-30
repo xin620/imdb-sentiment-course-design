@@ -9,6 +9,7 @@
 | 交付物 | 说明 |
 | --- | --- |
 | [课程设计报告](reports/IMDB电影评论情感分类_课程设计报告.docx) | 任务与协议、方法、全部结果、误差分析、讨论、复现命令；附录含核心代码片段 |
+| [答辩详解](reports/IMDB电影评论情感分类_答辩详解.docx) | 43 页答辩手册：项目全貌、实现与网络结构、逐段源码导读、讲稿、Q01–Q60 追问题库与检查清单；含 6 张配图与 36 张表 |
 | [课程答辩 PPT](reports/IMDB电影评论情感分类_课程答辩.pptx) | 9 页答辩用幻灯片 |
 | [完整复现 Notebook](notebooks/IMDB课程设计_完整复现.ipynb) | 已保存执行输出；数据形状、核心指标、混淆矩阵、unseen 切面、预测与文本样例 |
 | [冻结结果总表](artifacts/v3/results.json) | 日志回归、4 组 TextCNN、4 组 BiLSTM 的验证与测试指标；机器可读 |
@@ -47,7 +48,7 @@
 
 ## 方法与实现
 
-- **TF-IDF + 逻辑回归**：仅在训练文本拟合词表和 TF-IDF；正则保留词和否定/缩略形式，移英语停用词，区分大小写；文档频率下限 2、上限比例 0.98，sublinear TF。网格为 1-gram 与 1–2 gram、C ∈ {0.5, 1, 2, 4}，逐配置用验证宏 F1 选型。最终配置为 1–2 gram、C = 4。
+- **TF-IDF + 逻辑回归**：仅在训练文本拟合词表和 TF-IDF；先统一转小写，正则保留词和词内撇号，再移除英语停用词；文档频率下限 2、上限比例 0.98，sublinear TF。网格为 1-gram 与 1–2 gram、C ∈ {0.5, 1, 2, 4}，逐配置用验证宏 F1 选型。最终配置为 1–2 gram、C = 4。
 - **TextCNN**：冻结 100 维词向量，卷积核宽 3/4/5，每种 64 个过滤器，ReLU + 全局最大池化，Dropout 0.3。最大长度 280。
 - **BiLSTM**：冻结 100 维词向量，单层双向 LSTM（每方向 64 维）；对有效 token 的 LSTM 输出做加性注意力加权池化（屏蔽 PAD，对有效位置做 softmax），Dropout 0.1。最大长度 220。
 - **输入对照**：随机初始化、本地历史 Word2Vec、仅训练文本自训练的 100 维 SGNS。三者使用同一 30,000 词索引；每个“模型 × 输入”条件独立重训，词向量冻结，不反向传播。
@@ -93,6 +94,9 @@ python -m src.course_notebook --execute
 
 # 3) 重建报告与 PPT（会读取当前结果与图表）
 python -m src.course_report
+
+# 4) 重建答辩详解 Word（使用已冻结的指标、图表与源码片段）
+python -m src.course_defense_guide
 ```
 
 从头重训的主入口（按需执行，CPU 上 TextCNN / BiLSTM 需较长时间）：
@@ -126,7 +130,7 @@ python -m src.course_study lstm --spec sgns_d5_k100_k5
 │   ├── cnn/  lstm/                    # 按 random / w2v100 / sgns_* 分组的模型、日志、预测
 │   └── sgns_d5_k100_k5.json/.npz      # 仅用训练原文训练的 SGNS 输入
 ├── results/                           # 图、日志、表、模型与快照
-├── reports/                           # Word 报告与答辩 PPT
+├── reports/                           # Word 报告、答辩详解与答辩 PPT
 └── tests/                             # 数据、评估、展示口径等自动检查
 ```
 
